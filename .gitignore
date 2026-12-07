@@ -1,0 +1,25 @@
+# Credenciales: nunca van al repo
+docs/*adminsdk*.json
+docs/atlas-credentials.env
+**/google-services.json
+**/GoogleService-Info.plist
+*.env
+!.env.example
+*.pem
+*.p12
+*.key
+
+# Solo en este PC (coordinación entre sesiones y worktrees del tester)
+coordinacion/
+pendientes-tester/
+aequo-backend-tester/
+aequo-frontend-tester/
+
+# Archivos del sistema y temporales de Office
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Respaldo del repo local anterior de docs/ (1 commit, 2026-09-11)
+.respaldo-git-docs/
