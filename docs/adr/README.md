@@ -19,6 +19,7 @@ Registro de decisiones de arquitectura del proyecto, en formato [Architecture De
 | [0013](0013-ampliacion-alcance-mvp-credito-deudas-presupuesto.md) | Ampliación del MVP: tarjetas de crédito, deudas y presupuesto | Aceptada |
 | [0014](0014-modelo-tarjetas-deudas-y-flujo-de-caja.md) | Modelo de tarjetas, compras a cuotas y deudas; regla de flujo de caja | Aceptada |
 | [0015](0015-recomendaciones-de-ahorro-por-reglas.md) | Recomendaciones de ahorro por reglas fijas dentro del MVP | Aceptada |
+| [0016](0016-gestion-en-notion-y-github-projects.md) | El plan vive en Notion y la ejecución en GitHub Projects | Aceptada |
 
 ## Cómo agregar una nueva ADR
 
