@@ -11,6 +11,7 @@ docs/atlas-credentials.env
 
 # Solo en este PC (coordinación entre sesiones y worktrees del tester)
 coordinacion/
+coordination/
 pendientes-tester/
 aequo-backend-tester/
 aequo-frontend-tester/
