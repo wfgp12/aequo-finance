@@ -20,6 +20,9 @@ Registro de decisiones de arquitectura del proyecto, en formato [Architecture De
 | [0014](0014-modelo-tarjetas-deudas-y-flujo-de-caja.md) | Modelo de tarjetas, compras a cuotas y deudas; regla de flujo de caja | Aceptada |
 | [0015](0015-recomendaciones-de-ahorro-por-reglas.md) | Recomendaciones de ahorro por reglas fijas dentro del MVP | Aceptada |
 | [0016](0016-gestion-en-notion-y-github-projects.md) | El plan vive en Notion y la ejecución en GitHub Projects | Aceptada |
+| [0017](0017-estructura-de-carpetas-del-frontend-por-capas.md) | Estructura de carpetas del frontend por capas | Aceptada |
+| [0018](0018-interfaz-en-espanol-e-ingles-segun-el-dispositivo.md) | Interfaz en español e inglés según el idioma del dispositivo | Aceptada |
+| [0019](0019-codigo-contrato-y-datos-en-ingles.md) | Código, contrato de la API y datos en inglés | Aceptada |
 
 ## Cómo agregar una nueva ADR
 
