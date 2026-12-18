@@ -20,7 +20,7 @@ const C = [
   ['categories', 870, 330, GREEN, ['_id: ObjectId  «PK»', 'userId: ObjectId | null  «FK, opcional»', 'name: String', 'type: TransactionType', 'isDefault: Boolean', 'isFallback: Boolean', 'systemKey: String | null'], ['{userId, type}']],
   ['recurringincomes', 1350, 330, BLUE, ['_id: ObjectId  «PK»', 'userId: ObjectId  «FK»', 'categoryId: ObjectId  «FK»', 'description: String', 'amount: Number', 'dayOfMonth: Number', '+paymentMethod: PaymentMethod  (def. TRANSFER)', 'active: Boolean', '+nextMonth: String  «YYYY-MM, solo avanza»'], []],
   ['savinggoals', 1770, 330, GREEN, ['_id: ObjectId  «PK»', 'userId: ObjectId  «FK»', 'goalType: GoalType', 'targetValue: Number', 'period: Date', 'actualSavings: Number'], ['único {userId, period}']],
-  ['contributionsettings', 2190, 330, BLUE, ['_id: ObjectId  «PK»', 'userId: ObjectId  «FK, unique»', 'demás campos: se definen en el 7.2.2'], [], { dashed: true, note: 'pendiente (7.2.2)' }],
+  ['contributionsettings', 2190, 330, BLUE, ['_id: ObjectId  «PK»', '+userId: ObjectId  «FK, unique»', '+active: Boolean  (def. false)', '+contributionBase: Number  (def. 0)', '+healthPercentage: Number  «0–100»', '+pensionPercentage: Number  «0–100»', '+arlPercentage: Number  «0–100»'], []],
   ['creditpurchases', 30, 760, BLUE, ['_id: ObjectId  «PK»', 'userId: ObjectId  «FK»', 'cardId: ObjectId  «FK»', 'categoryId: ObjectId  «FK»', 'type: PurchaseType', 'description: String', 'value: Number', 'installments: Number', 'date: Date', 'firstPayment: Date', 'appliedEffectiveAnnualRate: Number', 'interestFreeSingleInstallment: Boolean', 'transactionId: ObjectId  «FK, opcional»'], ['{userId, date}', '{cardId}']],
   ['recurringcharges', 450, 760, BLUE, ['_id: ObjectId  «PK»', 'userId: ObjectId  «FK, index»', 'cardId: ObjectId  «FK, index»', 'description: String', 'value: Number', 'active: Boolean'], []],
   ['transactions', 870, 760, GREEN, ['_id: ObjectId  «PK»', 'userId: ObjectId  «FK»', 'type: TransactionType', 'amount: Number', 'date: Date', 'categoryId: ObjectId | null  «FK»', 'paymentMethod: PaymentMethod', 'description: String', 'flowType: FlowType', 'cardId: ObjectId | null  «FK, opcional»', 'debtId: ObjectId | null  «FK, opcional»', '+recurringIncomeId: ObjectId  «FK, opcional»', '+recurringMonth: String  «YYYY-MM, opcional»'], ['{userId, date}', '+único parcial {recurringIncomeId, recurringMonth}']],
@@ -42,7 +42,7 @@ const E = [
 const NOTE = [
   'Toda colección con datos de un usuario lo referencia con userId (RF-04); solo se dibuja esa flecha en la primera fila.',
   'Todas llevan createdAt y updatedAt (timestamps de Mongoose). Verde: colecciones originales; azul: versión 2.0.',
-  'En negrita: lo que agregó el 7.2.1 (ingresos recurrentes).',
+  'En negrita: lo que agregaron el 7.2.1 (ingresos recurrentes) y el 7.2.2 (aportes; la suma de los tres porcentajes no pasa de 100).',
 ];
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -94,7 +94,7 @@ for (const b of Object.values(box)) {
   }
 }
 NOTE.forEach((n, i) => { s += `<text x="1350" y="${1440 + i * 28}" font-size="17" fill="#444">${esc(n)}</text>`; });
-s += `<text x="1350" y="1400" font-size="24" font-weight="700" fill="#1d2733">Modelo lógico de MongoDB — Aequo Finanzas (al 7.2.1)</text>`;
+s += `<text x="1350" y="1400" font-size="24" font-weight="700" fill="#1d2733">Modelo lógico de MongoDB — Aequo Finanzas (al 7.2.2)</text>`;
 s += '</svg>';
 fs.writeFileSync(path.join(out, 'modelo_logico.svg'), s);
 
@@ -112,7 +112,7 @@ for (const b of Object.values(box)) {
 for (const [a, b, label, isNew] of E) {
   cells += `<mxCell id="${id++}" value="${esc(label)}" style="edgeStyle=orthogonalEdgeStyle;curved=1;html=1;endArrow=block;endFill=1;strokeWidth=${isNew ? 3 : 2};strokeColor=${isNew ? '#b3541e' : '#888888'};fontColor=${isNew ? '#b3541e' : '#444444'};labelBackgroundColor=#ffffff;" edge="1" parent="1" source="${vid[a]}" target="${vid[b]}"><mxGeometry relative="1" as="geometry"/></mxCell>`;
 }
-cells += `<mxCell id="${id++}" value="${esc('<b>Modelo lógico de MongoDB — Aequo Finanzas (al 7.2.1)</b><br>' + NOTE.map(esc).join('<br>'))}" style="text;html=1;align=left;verticalAlign=top;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1350" y="1370" width="1200" height="120" as="geometry"/></mxCell>`;
+cells += `<mxCell id="${id++}" value="${esc('<b>Modelo lógico de MongoDB — Aequo Finanzas (al 7.2.2)</b><br>' + NOTE.map(esc).join('<br>'))}" style="text;html=1;align=left;verticalAlign=top;fontSize=13;" vertex="1" parent="1"><mxGeometry x="1350" y="1370" width="1200" height="120" as="geometry"/></mxCell>`;
 const xml = `<mxfile host="aequo"><diagram name="Modelo lógico" id="modelo-logico"><mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" page="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells}</root></mxGraphModel></diagram></mxfile>\n`;
 fs.writeFileSync(path.join(out, 'modelo_logico.drawio'), xml);
 console.log('ok', Object.keys(box).length, 'colecciones', E.length, 'relaciones');
