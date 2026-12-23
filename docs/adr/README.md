@@ -23,6 +23,7 @@ Registro de decisiones de arquitectura del proyecto, en formato [Architecture De
 | [0017](0017-estructura-de-carpetas-del-frontend-por-capas.md) | Estructura de carpetas del frontend por capas | Aceptada |
 | [0018](0018-interfaz-en-espanol-e-ingles-segun-el-dispositivo.md) | Interfaz en español e inglés según el idioma del dispositivo | Aceptada |
 | [0019](0019-codigo-contrato-y-datos-en-ingles.md) | Código, contrato de la API y datos en inglés | Aceptada |
+| [0020](0020-deuda-pendiente-y-datos-de-tarjeta-en-el-mvp.md) | Deuda pendiente y datos de tarjeta entran en el MVP | Aceptada |
 
 ## Cómo agregar una nueva ADR
 
